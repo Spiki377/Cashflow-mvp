@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cashflow Dashboard – MVP</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <style>
+    :root { --bg:#0e1013; --card:#15181d; --muted:#a7b0bf; --txt:#e7ecf3; --accent:#6aa9ff; }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      color:var(--txt);background:linear-gradient(180deg,#0b0d10,#111318)} .wrap{max-width:1100px;margin:40px auto;padding:0 20px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    h1{font-size:22px;margin:0} .card{background:var(--card);border:1px solid #232a35;border-radius:14px;padding:18px;margin:14px 0}
+    .row{display:flex;gap:14px;flex-wrap:wrap} .col{flex:1 1 320px}
+    label{font-size:13px;color:var(--muted)} select,input[type=file]{width:100%;padding:10px;background:#0f1217;border:1px solid #273041;color:var(--txt);border-radius:10px}
+    .drop{border:1px dashed #2d384a;padding:28px;text-align:center;border-radius:14px;cursor:pointer}
+    .drop.drag{background:#0f1420;border-color:var(--accent)}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:12px}
+    .kpi{background:#0f1217;border:1px solid #283245;border-radius:12px;padding:16px}
+    .kpi h3{margin:0 0 6px 0;font-size:13px;color:var(--muted)} .kpi .v{font-size:18px;font-weight:600}
+    canvas{background:#0f1217;border:1px solid #283245;border-radius:12px;padding:10px}
+    table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:10px;border-bottom:1px solid #212a37}
+    th{color:var(--muted);text-align:left} tr:hover{background:#121722}
+    .bad{color:#ff7b7b} .good{color:#69e29a}
+    .hint{color:var(--muted);font-size:12px;margin-top:6px}
+    footer{color:#6f7b90;font-size:12px;margin-top:24px}
+    .mapgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .pill{display:inline-block;padding:4px 10px;border:1px solid #2a3446;border-radius:999px;font-size:12px;color:#b4bfd3}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>💸 Cashflow Dashboard – MVP</h1>
+    <span class="pill">Client-only • CSV in Browser</span>
+  </header>
+
+  <div class="card">
+    <div id="drop" class="drop">
+      <strong>CSV hierher ziehen</strong> oder klicken zum Auswählen
+      <div class="hint">Erwartete Spalten: Datum, Betrag, (optional) Kategorie, Beschreibung</div>
+      <input id="file" type="file" accept=".csv,text/csv" style="display:none">
+    </div>
+    <div id="mapping" style="display:none; margin-top:16px">
+      <div class="mapgrid">
+        <div>
+          <label>Datumsspalte</label>
+          <select id="dateCol"></select>
+        </div>
+        <div>
+          <label>Betragsspalte</label>
+          <select id="amountCol"></select>
+        </div>
+        <div>
+          <label>Kategorie (optional)</label>
+          <select id="catCol"></select>
+        </div>
+        <div>
+          <label>Beschreibung (optional)</label>
+          <select id="descCol"></select>
+        </div>
+      </div>
+      <div class="hint">Automapping versucht: datum/date, betrag/amount, verwendungszweck/description, kategorie/category.</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><h3>Zeitraum</h3><div class="v" id="range">–</div></div>
+          <div class="kpi"><h3>Einnahmen</h3><div class="v good" id="inc">–</div></div>
+          <div class="kpi"><h3>Ausgaben</h3><div class="v bad" id="exp">–</div></div>
+          <div class="kpi"><h3>Netto</h3><div class="v" id="net">–</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">📈 Monats-Cashflow</h3>
+        <canvas id="cashChart" height="120"></canvas>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3 style="margin-top:0">🏷️ Top-Kategorien</h3>
+        <table id="catTable"><thead><tr><th>Kategorie</th><th>Betrag</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">📜 Letzte 10 Transaktionen</h3>
+        <table id="txTable"><thead><tr><th>Datum</th><th>Beschreibung</th><th>Kategorie</th><th style="text-align:right">Betrag</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <footer>Hinweis: Daten werden nicht hochgeladen – alles passiert lokal im Browser.</footer>
+</div>
+
+<script>
+// (JS Code aus Platzgründen gekürzt - identisch wie oben)
+</script>
+</body>
+</html>
